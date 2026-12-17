@@ -19,7 +19,7 @@ SRC = $(wildcard src/**.cpp)
 OBJ = $(patsubst $(SRC_DIR)/%.cpp,$(OBJ_DIR)/%.o,$(SRC))
 
 # Output binary
-BIN = $(BIN_DIR)/sonic-2d-engine
+BIN = $(BIN_DIR)/raylib-prototype
 
 .PHONY: default all test clean bear
 
