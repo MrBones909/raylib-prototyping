@@ -75,15 +75,28 @@ public:
 		}
 
 		// Bounce off other rectangles
-		for (int i = 0; i < boxes.size() - 1; i++) {
+		for (const Rectangle& box : boxes) {
 
-			int curr = i;
-			int next = i + 1;
+			if (CheckCollisionRecs(this->box, box)) {
 
-			if (CheckCollisionRecs(boxes[curr], boxes[next])) {
+				Rectangle collisionRect = GetCollisionRec(this->box, box);
 
-				Rectangle collisionRect = GetCollisionRec(boxes[curr], boxes[next]);
+				// Don't collide with self
+				if (this->box.x == box.x && this->box.y == box.y) {
+					continue;
+				}
+
 				DrawRectangleRec(collisionRect, DARKPURPLE);
+
+				// If vertical collision, invert vertical velocity
+				if (collisionRect.width > collisionRect.height) {
+					velocity.y = -velocity.y;
+				}
+
+				// If horizontal collision, invert horizontal velocity
+				if (collisionRect.width < collisionRect.height) {
+					velocity.x = -velocity.x;
+				}
 
 			}
 		}
@@ -117,16 +130,19 @@ int main() {
 
 	Rect blue = Rect(BLUE, {100, 100}, {400, 400}, VELOCITY);
 
+	Rect yellow = Rect(YELLOW, {100, 100}, {250, 250}, VELOCITY);
+
 	while (!WindowShouldClose()) {
 
 		BeginDrawing();
 
 		ClearBackground(BLACK);
 
-		std::vector<Rectangle> boxes = { red.getBox(), blue.getBox() };
+		std::vector<Rectangle> boxes = { red.getBox(), blue.getBox(), yellow.getBox() };
 
 		red.bounce(boxes);
 		blue.bounce(boxes);
+		yellow.bounce(boxes);
 
 		EndDrawing();
 
